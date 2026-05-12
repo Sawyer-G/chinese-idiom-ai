@@ -1,0 +1,143 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    restart: always
+    command: mongod --bind_ip_all
+    networks:
+      - app-network
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD}
+    volumes:
+      - ./mongodb_data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: backend
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+      - GEVENT_SUPPORT=True
+      - MONGODB_DB=${MONGODB_DB}
+      - MONGODB_HOST=mongodb
+      - MONGODB_PORT=27017
+      - MONGODB_USERNAME=${MONGODB_USERNAME}
+      - MONGODB_PASSWORD=${MONGODB_PASSWORD}
+      - MONGODB_AUTH_SOURCE=admin
+      - REDIS_HOST=app_redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=
+      - GOOGLE_OAUTH2_CLIENT_ID=${GOOGLE_OAUTH2_CLIENT_ID}
+      - GOOGLE_OAUTH2_CLIENT_SECRET=${GOOGLE_OAUTH2_CLIENT_SECRET}
+      - GOOGLE_OAUTH2_REDIRECT_URI=${GOOGLE_OAUTH2_REDIRECT_URI}
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_PORT=${EMAIL_PORT}
+      - EMAIL_USE_SSL=${EMAIL_USE_SSL}
+      - EMAIL_USE_TLS=${EMAIL_USE_TLS}
+      - EMAIL_HOST_USER=${EMAIL_HOST_USER}
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD}
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL}
+      - SUPPORT_EMAIL=${SUPPORT_EMAIL}
+      - CLOUDFLARE_EMAIL_ROUTING_ENABLED=${CLOUDFLARE_EMAIL_ROUTING_ENABLED}
+      - PADDLE_CLIENT_TOKEN=${PADDLE_CLIENT_TOKEN}
+      - PADDLE_WEBHOOK_SECRET=${PADDLE_WEBHOOK_SECRET}
+      - PADDLE_PRICE_ONE_TIME=${PADDLE_PRICE_ONE_TIME}
+      - PADDLE_PRICE_RECURRING=${PADDLE_PRICE_RECURRING}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - DEBUG=False
+    volumes:
+      - ./backend:/app
+      - ./backend/static:/app/static
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      mongodb:
+        condition: service_started
+      redis:
+        condition: service_started
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - REACT_APP_API_URL=https://${HOST_NAME}/api
+        - REACT_APP_GOOGLE_CLIENT_ID=${GOOGLE_OAUTH2_CLIENT_ID}
+        - REACT_APP_GOOGLE_OAUTH2_REDIRECT_URI=https://${HOST_NAME}/auth/google/callback
+        - REACT_APP_PADDLE_CLIENT_TOKEN=${PADDLE_CLIENT_TOKEN}
+        - REACT_APP_PADDLE_PRICE_ONE_TIME=${PADDLE_PRICE_ONE_TIME}
+        - REACT_APP_PADDLE_PRICE_RECURRING=${PADDLE_PRICE_RECURRING}
+        - HOST_NAME=${HOST_NAME}
+    container_name: frontend
+    restart: always
+    healthcheck:
+      test: ["CMD", "test", "-f", "/usr/share/nginx/html/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - frontend-build:/usr/share/nginx/html:rw
+    networks:
+      - app-network
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./nginx/ssl:/etc/nginx/ssl
+      - frontend-build:/usr/share/nginx/html:rw
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_started
+      mongodb:
+        condition: service_started
+    networks:
+      - app-network
+
+  redis:
+    image: redis:alpine
+    container_name: app_redis
+    restart: always
+    command: redis-server --appendonly yes
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+
+volumes:
+  frontend-build:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,97 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+}
+
+.subscriptionCard {
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.historyCard {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.statusSection {
+  margin-top: 24px;
+}
+
+.billingInfo {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.remainingDays {
+  margin-top: 8px;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.subscribeSection {
+  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.subscribeButton {
+  min-width: 200px;
+}
+
+.cancelSection {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.historyList {
+  margin-top: 16px;
+}
+
+.historyItem {
+  padding: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.historyItem:last-child {
+  border-bottom: none;
+}
+
+.amount {
+  text-align: right;
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.planText {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1890ff;
+  margin-top: 4px;
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 16px;
+  }
+
+  .subscribeSection {
+    flex-direction: column;
+  }
+
+  .subscribeButton {
+    width: 100%;
+  }
+} 

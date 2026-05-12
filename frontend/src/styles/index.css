@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 195 85% 35%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 195 85% 55%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.custom-background {
+  background-color: #F2EFE7;
+  touch-action: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ReactFlow styles */
+.react-flow {
+  z-index: 1;
+  position: relative;
+  touch-action: none;
+}
+
+.react-flow__container {
+  z-index: 1;
+  position: relative;
+  touch-action: none;
+}
+
+.react-flow__renderer {
+  z-index: 1;
+  position: relative;
+  touch-action: none;
+}
+
+.react-flow__pane {
+  cursor: grab;
+  touch-action: none;
+}
+
+.react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* Edge styles */
+.react-flow__edge-path {
+  stroke-width: 3 !important;
+  stroke-dasharray: none !important;
+}
+
+.react-flow__edge.dashed .react-flow__edge-path {
+  stroke-dasharray: 8,4 !important;
+}
+
+.react-flow__edge-text,
+.react-flow__edge-label {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  fill: #666 !important;
+}
+
+.react-flow__edge-path:hover {
+  stroke: #2973B2 !important;
+}
+
+.react-flow__edge-textbg {
+  font-size: 16px !important;
+}
+
+.react-flow .react-flow__edge-label {
+  font-size: 16px !important;
+  fill: #666 !important;
+  font-weight: 500 !important;
+}
+
+.react-flow__edge {
+  font-size: 16px !important;
+}
+
+/* 故事节点滚动样式 */
+.story-node .react-flow__handle {
+  z-index: 3;
+}
+
+.story-content {
+  scrollbar-width: thin;
+  scrollbar-color: #1e6e70 #e0f2f1;
+  touch-action: pan-y;
+  overflow-y: auto !important;
+  pointer-events: all !important;
+  z-index: 5;
+  position: relative;
+  padding-right: 12px;
+}
+
+.story-content::-webkit-scrollbar {
+  width: 10px !important;
+  display: block !important;
+}
+
+.story-content::-webkit-scrollbar-thumb {
+  background-color: #1e6e70 !important;
+  border-radius: 6px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  min-height: 40px;
+}
+
+.story-content::-webkit-scrollbar-track {
+  background-color: #e0f2f1 !important;
+  border-radius: 6px;
+  border: 1px solid #cce8e8;
+}
+
+/* 添加内容提示渐变 */
+.story-content-mask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: linear-gradient(transparent, rgba(154, 203, 208, 0.85));
+  pointer-events: none;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* 滚动提示动画 */
+.scroll-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%; /* 居中 */
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 22px;
+  animation: bounce 1.5s infinite;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  line-height: 1;
+}
+
+/* 删除不需要的样式类 */
+.scroll-text, .scroll-arrow {
+  display: none;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+/* 增强故事节点的视觉效果 */
+.story-node {
+  pointer-events: all !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* 添加微妙的边框效果，提示可交互性 */
+.story-node::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #48A6A7, #2973B2);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* 确保触摸设备可以正常滚动故事内容 */
+@media (pointer: coarse) {
+  .story-content {
+    @apply overflow-y-scroll;
+  }
+}
+
+/* 复制按钮样式 */
+.group {
+  position: relative;
+}
+
+.group .copy-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.group:hover .copy-button {
+  opacity: 1;
+}
+
+/* 特殊节点类型的复制按钮位置调整 */
+.story-node .copy-button {
+  top: 6px;
+  right: 6px;
+}
+
+/* 小屏幕上的复制按钮样式 */
+@media (max-width: 640px) {
+  .group .copy-button {
+    padding: 0.35rem;
+  }
+  
+  .group .copy-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .group .copy-button .text-sm {
+    font-size: 0.75rem;
+  }
+}

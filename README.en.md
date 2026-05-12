@@ -28,7 +28,22 @@ Chinese Idiom Learning System is a modern web application that combines AI techn
 - 💳 **Subscription Management** - Flexible subscription plans with Paddle payment
 - 📱 **Responsive Design** - Perfect support for desktop, tablet, and mobile devices
 
-## 🚀 Quick Start
+## �️ Preview
+
+### Idiom Mind Map Analysis
+
+![Idiom Mind Map](frontend/public/images/mindmap-preview.png)
+
+> The AI breaks down each idiom into four dimensions — character meanings, historical story, moral insight, and usage — presented as an interactive mind map.
+
+### Demo Videos
+
+Due to GitHub limitations, videos cannot be played inline. Download to preview:
+
+- [Demo Clip 1](frontend/public/videos/firstPart.mp4)
+- [Demo Clip 2](frontend/public/videos/secondPart.mp4)
+
+## �🚀 Quick Start
 
 ### Prerequisites
 

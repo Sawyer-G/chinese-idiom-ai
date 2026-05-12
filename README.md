@@ -28,7 +28,22 @@
 - 💳 **订阅管理** - 灵活的订阅计划，支持Paddle支付
 - 📱 **响应式设计** - 完美支持桌面、平板、手机设备
 
-## 🚀 快速开始
+## �️ 界面预览
+
+### 成语思维导图分析
+
+![成语思维导图](frontend/public/images/mindmap-preview.png)
+
+> AI 将成语拆解为字义、历史故事、寓意、使用方法四个维度，以思维导图形式呈现。
+
+### 演示视频
+
+受 GitHub 限制，视频无法直接嵌入播放，可下载后预览：
+
+- [演示片段一](frontend/public/videos/firstPart.mp4)
+- [演示片段二](frontend/public/videos/secondPart.mp4)
+
+## �🚀 快速开始
 
 ### 前提条件
 
